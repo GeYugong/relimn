@@ -69,7 +69,7 @@ For an existing figure source, use the `mxGraphModel/root` of the corresponding 
 
 With this task's text and data removed, what can the component still express on its own? Compare it with existing shapes and think about what work it could save for the next figure. For example, only recoloring a robot usually stays in the original figure. Having it pick up two documents to compare them may be worth adding as a new action. You can also extract only the general-purpose part.
 
-When you can think of other suitable uses and existing components can hardly express it directly, a component drawn for the first time can also be added under an object or action name. If you improved an existing component's recognizability or editability and it still suits its original scenarios, update it under its original name. When using external assets, verify the reuse scope and keep necessary attribution.
+When you can think of other suitable uses and existing components can hardly express it directly, a component drawn for the first time can also be added under an object or action name. If you improved an existing component's recognizability or editability and it still suits its original scenarios, you may update it under its original name. When using external assets, verify the reuse scope and keep necessary attribution.
 
 Prepare the native group to be added in a copy, leaving project-specific data, backing plates, and cross-group edges in the original figure. The following uses the bank as an example; paths are relative to the skill directory, and temporary outputs use new file names.
 
