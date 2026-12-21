@@ -1,0 +1,21 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{booktabs}
+\usepackage{multirow}
+\begin{document}
+\begin{tabular}{lccc}
+\toprule
+Harness (Model) & AIBench (\%) $\uparrow$ & PaperBananaBench $\uparrow$ & FigureBench $\uparrow$ \\
+\midrule
+Codex + relimn (GPT-6.3 Astra) & 61.39 & \textbf{83.33} & \textbf{8.54} \\
+Claude Code + relimn (Opus 5.5) & \underline{91.73} & \underline{66.67} & \underline{8.50} \\
+Antigravity + relimn (Gemini 4 Neon) & 85.74 & 33.33 & 8.29 \\
+\midrule
+AutoIllustrate (GPT-6.3 Astra) & 68.48 & 16.67 & 7.04 \\
+AutoIllustrate (Opus 5.5) & 84.93 & 33.33 & 8.38 \\
+FigTree (GPT-6.3 Astra) & -- & -- & 7.33 \\
+FigTree (Opus 5.5) & 64.38 & 33.33 & 6.58 \\
+FigArchitect (GPT-6.3 Astra) & 77.12 & 33.33 & 7.29 \\
+FigArchitect (Opus 5.5) & \textbf{92.06} & 50.00 & 8.17 \\
+\bottomrule
+\end{tabular}
+\end{document}
