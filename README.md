@@ -17,8 +17,8 @@
 
 <p align="center">
   <a href="#how-it-works">Workflow</a> ·
-  <a href="#examples">Examples</a> ·
   <a href="#results">Results</a> ·
+  <a href="#examples">Examples</a> ·
   <a href="#install">Install</a>
 </p>
 
@@ -30,12 +30,6 @@ Give your agent a methods section, a paper, or pseudocode. The relimn skill help
 
 The agent studies four paper figures and four component examples, then maps the dependencies and reserves space for labels and arrows. It checks the rendered figure against the source and uses `check_drawio.py --layout` to locate potential overlaps, crossings, and small text.
 
-## Examples
-
-Five selected redraws from Codex, Claude Code, and Antigravity. Click the montage to zoom in, or [browse all 81 evaluated figures by task and system](https://github.com/GeYugong/relimn/tree/benchmark-gallery).
-
-[![Five relimn outputs, including 3D segmentation, causal discovery, human oversight, and visual program synthesis](docs/example.png)](docs/example.png)
-
 ## Results
 
 ![Comparison across nine systems. Pink marks the best score and pale yellow marks second place, including ties.](docs/results.png)
@@ -45,6 +39,12 @@ Five selected redraws from Codex, Claude Code, and Antigravity. Click the montag
 GPT-6.3 Astra judged three tasks per benchmark for each system. AIBench reports mean accuracy across four visual question levels. PaperBananaBench awards 100, 50, or 0 for a win, tie, or loss against the paper authors’ figure. FigureBench uses a local eight-criterion rubric scored out of 10. The three relimn rows use the latest redraws. The six baseline rows retain their earlier results on the same tasks.
 
 [Scores as CSV](https://github.com/GeYugong/relimn/blob/benchmark-gallery/scores.csv) · [Evaluation details](https://github.com/GeYugong/relimn/tree/benchmark-gallery#evaluation) · [LaTeX table](docs/results.tex)
+
+## Examples
+
+Five selected redraws from Codex, Claude Code, and Antigravity. Click the montage to zoom in, or [browse all 81 evaluated figures by task and system](https://github.com/GeYugong/relimn/tree/benchmark-gallery).
+
+[![Five relimn outputs, including visual program synthesis, AtSpeed, human oversight, causal discovery, and neural comprehension](docs/example.png)](docs/example.png)
 
 ## Install
 
