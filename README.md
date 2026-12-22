@@ -1,28 +1,64 @@
-<p align="center"><img src="assets/icon.png" width="96" alt="relimn icon"></p>
+<p align="center">
+  <img src="assets/icon.png" width="168" alt="relimn quill and ink">
+</p>
 
-# relimn
+<h1 align="center">relimn</h1>
 
-An agent skill that plans and draws editable draw.io figures for papers: method overviews, algorithm figures, architectures, and mechanism diagrams. Every figure is a native `.drawio` source built from editable primitives and a library of hand-drawn vector components.
+<p align="center">
+  <strong>Turn paper text into editable draw.io figures.</strong>
+</p>
 
-![Method figure drawn by Claude Code with relimn](docs/example.png)
+<p align="center">
+  <a href="https://github.com/GeYugong/relimn/releases/latest"><img alt="Download the skill" src="https://img.shields.io/badge/download-relimn.zip-6E5596?style=flat-square"></a>
+  <a href="#install"><img alt="Python 3" src="https://img.shields.io/badge/Python-3-3572A5?style=flat-square"></a>
+  <a href="https://www.drawio.com/"><img alt="Editable draw.io source" src="https://img.shields.io/badge/draw.io-editable-E58436?style=flat-square"></a>
+  <a href="https://github.com/GeYugong/relimn/tree/benchmark-gallery"><img alt="81 benchmark figures" src="https://img.shields.io/badge/gallery-81_figures-187A70?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="#how-it-works">Workflow</a> ·
+  <a href="#examples">Examples</a> ·
+  <a href="#results">Results</a> ·
+  <a href="#install">Install</a>
+</p>
+
+Give your agent a methods section, a paper, or pseudocode. The relimn skill helps it plan the layout and draw the method with native shapes, connectors, text, and reusable vector components. Open the resulting `.drawio` file to move a module, change a label, or reroute an arrow.
 
 ## How it works
 
-![relimn pipeline](docs/pipeline.png)
+![The agent reads the source, studies examples, plans the figure, draws it, and checks the result. Corrections feed back into planning.](docs/pipeline.png)
 
-The agent reads the paper, views four reference figures and four component examples, plans relationships, area, components, and arrows, then writes the `.drawio` source. `scripts/check_drawio.py --layout` and a rendered review send framework or local errors back to planning. Components worth reusing go into the library.
+The agent studies four paper figures and four component examples, then maps the dependencies and reserves space for labels and arrows. It checks the rendered figure against the source and uses `check_drawio.py --layout` to locate potential overlaps, crossings, and small text.
+
+## Examples
+
+Nine selected redraws from Codex, Claude Code, and Antigravity. Click the montage to zoom in, or [browse all 81 evaluated figures by task and system](https://github.com/GeYugong/relimn/tree/benchmark-gallery).
+
+[![Nine relimn outputs, including 3D segmentation, causal discovery, human oversight, and visual program synthesis](docs/example.png)](docs/example.png)
 
 ## Results
 
-![Benchmark results](docs/results.png)
+![Comparison across nine systems. Pink marks the best score and pale yellow marks second place, including ties.](docs/results.png)
 
-Three tasks per benchmark, judged by GPT-6.3 Astra. AIBench reports the mean answer accuracy over four levels, PaperBananaBench scores win, tie, and loss against the author's figure as 100, 50, and 0, and FigureBench uses an eight-dimension reference score out of 10. Bold marks the best result in each column and underline the second best. The table source is [docs/results.tex](docs/results.tex).
+**Pink** marks the highest score in each column. **Pale yellow** marks the second-highest distinct score, including ties.
+
+GPT-6.3 Astra judged three tasks per benchmark for each system. AIBench reports mean accuracy across four visual question levels. PaperBananaBench awards 100, 50, or 0 for a win, tie, or loss against the paper authors’ figure. FigureBench uses a local eight-criterion rubric scored out of 10. The three relimn rows use the latest redraws. The six baseline rows retain their earlier results on the same tasks.
+
+[Scores as CSV](https://github.com/GeYugong/relimn/blob/benchmark-gallery/scores.csv) · [Evaluation details](https://github.com/GeYugong/relimn/tree/benchmark-gallery#evaluation) · [LaTeX table](docs/results.tex)
 
 ## Install
 
-Copy this folder into your agent's skills directory as `relimn`, for example `~/.codex/skills/relimn` or `.claude/skills/relimn`. The scripts need Python 3; checking exported PNG, SVG, and PDF files also needs PyMuPDF. Exporting uses draw.io Desktop.
+Download [`relimn.zip`](https://github.com/GeYugong/relimn/releases/latest/download/relimn.zip) and extract it into your agent’s skills directory, such as `~/.codex/skills/` or `~/.claude/skills/`. The benchmark gallery lives on its own branch and is excluded from the skill package.
 
-Ask for a figure in plain words, for example "Read this paper and draw an editable method figure." The workflow and rules are in [SKILL.md](SKILL.md).
+For the current development version, run this command from your agent’s skills directory.
+
+```sh
+git clone --depth 1 --single-branch --branch main https://github.com/GeYugong/relimn.git
+```
+
+The scripts use Python 3. Install PyMuPDF to check exported PNG, SVG, and PDF files, and draw.io Desktop to export figures.
+
+Try asking your agent to “Read this paper and draw an editable method figure.” See [SKILL.md](SKILL.md) for the full workflow.
 
 ## Tests
 

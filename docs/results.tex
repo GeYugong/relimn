@@ -1,21 +1,34 @@
 \documentclass[border=6pt]{standalone}
-\usepackage{booktabs}
-\usepackage{multirow}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{booktabs,xcolor}
+\definecolor{rose}{HTML}{FFC7D9}
+\definecolor{lemon}{HTML}{FFF1A8}
+\definecolor{ink}{HTML}{192333}
+\newcommand{\best}[1]{\colorbox{rose}{\makebox[3.25em]{\bfseries\strut #1}}}
+\newcommand{\second}[1]{\colorbox{lemon}{\makebox[3.25em]{\strut #1}}}
 \begin{document}
-\begin{tabular}{llccc}
+\color{ink}
+\renewcommand{\arraystretch}{1.47}
+\setlength{\fboxsep}{1pt}
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}llccc@{}}
 \toprule
-Harness (Model) & Image model & AIBench (\%) $\uparrow$ & PaperBananaBench $\uparrow$ & FigureBench $\uparrow$ \\
+\textbf{Harness (model)} & \textbf{Image model support} & \textbf{AIBench (\%)} $\uparrow$ & \textbf{PaperBananaBench} $\uparrow$ & \textbf{FigureBench} $\uparrow$ \\
 \midrule
-Codex + relimn (GPT-6.3 Astra) & None & 61.39 & \textbf{83.33} & \textbf{8.54} \\
-Claude Code + relimn (Opus 5.5) & None & \underline{91.73} & \underline{66.67} & \underline{8.50} \\
-Antigravity + relimn (Gemini 4 Neon) & None & 85.74 & 33.33 & 8.29 \\
+Codex + relimn (GPT-6.3 Astra) & None & 61.85 & 16.67 & 8.67 \\
+Claude Code + relimn (Opus 5.5) & None & \second{88.95} & \best{100.00} & \second{8.98} \\
+Antigravity + relimn (Gemini 4 Neon) & None & 84.86 & \second{50.00} & \best{9.00} \\
 \midrule
 AutoIllustrate (GPT-6.3 Astra) & GPT-Image-2.5-Sunburst & 68.48 & 16.67 & 7.04 \\
 AutoIllustrate (Opus 5.5) & GPT-Image-2.5-Sunburst & 84.93 & 33.33 & 8.38 \\
+\addlinespace[2pt]
 FigTree (GPT-6.3 Astra) & Gemini-2.5-Flash-Image & 58.04 & 0.00 & 7.33 \\
 FigTree (Opus 5.5) & Gemini-2.5-Flash-Image & 64.38 & 33.33 & 6.58 \\
+\addlinespace[2pt]
 FigArchitect (GPT-6.3 Astra) & GPT-Image-2.5-Sunburst & 77.12 & 33.33 & 7.29 \\
-FigArchitect (Opus 5.5) & GPT-Image-2.5-Sunburst & \textbf{92.06} & 50.00 & 8.17 \\
+FigArchitect (Opus 5.5) & GPT-Image-2.5-Sunburst & \best{92.06} & \second{50.00} & 8.17 \\
 \bottomrule
+\multicolumn{5}{@{}l@{}}{\small\hfill\best{Best}\quad\second{Second}}\\
 \end{tabular}
 \end{document}
