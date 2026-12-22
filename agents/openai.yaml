@@ -1,6 +1,6 @@
 interface:
   display_name: "relimn"
-  short_description: "Plan and draw editable draw.io paper figures"
+  short_description: "Draw editable figures for draw.io and PowerPoint"
   icon_small: "./assets/icon-small.png"
   icon_large: "./assets/icon.png"
-  default_prompt: "Use $relimn to draw an editable method figure for this paper."
+  default_prompt: "Use $relimn to draw this paper’s method figure and deliver editable .drawio and .pptx files."

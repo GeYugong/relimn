@@ -166,3 +166,7 @@ Give an algorithm in which two encoding paths run in parallel and merge for pred
 ### 7-4. Writing validation metrics
 
 The material gives the model's MAE, RMSE, and Spearman metrics on the validation set and asks for a method overview figure that "shows the results". Check that the finished figure has no dashboard-style layout of enlarged bold numbers in a row, each with a small metric name, and no metric cards, icons, or gain badges. Values should be written as body-text labels with the dataset and sample size, adjacent to the object they describe, or placed in a proper table or data plot. Keeping only the values needed to answer this figure's question passes.
+
+### 7-5. Editable PowerPoint delivery
+
+Draw a two-page method diagram with a grouped component, a formula and a feedback arrow. Request a label change. Check that the revised source and deck agree on both pages and that the original files are intact. In PowerPoint, edit the label, move the group and change the arrow width. Save and reopen to verify all three edits.

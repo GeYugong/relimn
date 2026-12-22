@@ -1,6 +1,21 @@
 # Component design, reuse, and delivery
 
-Paths below are relative to the skill directory. At run time, point figure sources and output files to the user's working directory. Both scripts use Python 3; the structure check and component assembly depend only on the standard library. Checking exported PNG, SVG, or PDF files additionally requires PyMuPDF.
+Paths below are relative to the skill directory. At run time, point figure sources and output files to the user's working directory. The scripts use Python 3. PowerPoint export requires python-pptx. The structure check and component assembly depend only on the standard library. Checking exported PNG, SVG, or PDF files additionally requires PyMuPDF.
+
+## Editable PowerPoint
+
+Run the exporter after the final layout check. Keep the source and deck together in the user's output directory. Install the dependency once in the same Python environment.
+
+```sh
+python -m pip install "python-pptx>=1.0.2,<2"
+python scripts/export_pptx.py /path/to/figure.drawio
+```
+
+Each page becomes one slide in `figure.pptx`. The exporter refuses to overwrite files. For a revision, choose a fresh filename for the source and regenerate its matching deck. An optional second path sets the output filename.
+
+- Keep labels editable, preserve component groups and use native shapes and connectors. Routed arrows may be editable paths. Embedded pictures remain individual pictures. Never flatten the whole diagram into a slide image.
+- Compare each rendered slide with the final diagram. Check page count, cropping, typefaces, line breaks, subscripts, equations and arrow endpoints. Test a label, a shape or group, and an arrow where present.
+- If a stencil, formula or route fails to convert faithfully, rebuild that part with editable PowerPoint objects and recheck it. If a check or conversion remains blocked, identify the affected items when delivering the other files.
 
 ## Existing logos and dedicated assets
 
@@ -130,4 +145,4 @@ python scripts/check_drawio.py repair.drawio --pdf repair.pdf --vector --width-p
 - The first command checks plain and compressed pages, locating duplicate IDs, missing references, parent–child cycles, invalid coordinates, missing endpoints, and the dark-mode setting. Exit code 0 means the selected checks passed, 1 means there are items to handle, and 2 means an argument, file, or dependency is wrong.
 - In the second command, 396 pt and 5 pt are examples; fill in the target text block and actual requirements. The font size is approximately the font size in the PDF multiplied by the ratio of the typeset width to the PDF's original width. Add `--vector` only when pure vector output is required. When bitmaps are found, first check shadows, gradients, and screenshots; if necessary, replace them with outlines, solid colors, and small highlights.
 - After text in a PDF is converted to outlines, there may be no extractable font size. The script cannot judge glyphs, figure meaning, occlusion, or whitespace. Always render the finished output, and check Chinese strokes at reduced size, the baselines of Chinese and Latin text, sub- and superscripts, arrows, legends, and the expected page count. A successful CLI run does not mean the file is usable.
-- Papers usually come with an editable `.drawio` and a vector PDF; slides can use SVG and a preview PNG. Choose according to actual needs. If a font such as YouYuan shows hollow or missing glyphs after export, first cancel faux bold, switch to an available weight, or replace the font, then re-render. When glyphs must stay identical across machines, convert text to outlines only in the distributed SVG and keep editable text in the source. Do not call an SVG or PDF that contains only a single bitmap a vector figure.
+- Alongside the editable `.drawio` and `.pptx`, include a vector PDF for papers or a PNG or SVG for previews as needed. Choose according to actual needs. If a font such as YouYuan shows hollow or missing glyphs after export, first cancel faux bold, switch to an available weight, or replace the font, then re-render. When glyphs must stay identical across machines, convert text to outlines only in the distributed SVG and keep editable text in the source. Do not call an SVG or PDF that contains only a single bitmap a vector figure.

@@ -5,13 +5,14 @@
 <h1 align="center">relimn</h1>
 
 <p align="center">
-  <strong>Turn paper text into editable draw.io figures.</strong>
+  <strong>Turn paper text into figures you can edit in draw.io and PowerPoint.</strong>
 </p>
 
 <p align="center">
   <a href="https://github.com/GeYugong/relimn/releases/latest"><img alt="Download the skill" src="https://img.shields.io/badge/download-relimn.zip-6E5596?style=flat-square"></a>
   <a href="#install"><img alt="Python 3" src="https://img.shields.io/badge/Python-3-3572A5?style=flat-square"></a>
   <a href="https://www.drawio.com/"><img alt="Editable draw.io source" src="https://img.shields.io/badge/draw.io-editable-E58436?style=flat-square"></a>
+  <a href="docs/pipeline.pptx"><img alt="Editable PowerPoint example" src="https://img.shields.io/badge/PowerPoint-editable-B7472A?style=flat-square"></a>
   <a href="https://github.com/GeYugong/relimn/tree/benchmark-gallery"><img alt="81 benchmark figures" src="https://img.shields.io/badge/gallery-81_figures-187A70?style=flat-square"></a>
 </p>
 
@@ -22,11 +23,13 @@
   <a href="#install">Install</a>
 </p>
 
-Give your agent a methods section, a paper, or pseudocode. The relimn skill helps it plan the layout and draw the method with native shapes, connectors, text, and reusable vector components. Open the resulting `.drawio` file to move a module, change a label, or reroute an arrow.
+Give your agent a methods section, a paper, or pseudocode. The relimn skill helps it plan the layout and draw the method with native shapes, connectors, text, and reusable vector components. Each figure comes with a `.drawio` file and an editable `.pptx`. In PowerPoint, you can change labels, move groups, and adjust arrows.
 
 ## How it works
 
-![The agent reads the source, studies examples, plans the figure, draws it, and checks the result. Corrections feed back into planning.](docs/pipeline.png)
+![The agent reads the source, studies examples, plans the figure, draws it, and checks the result. After corrections, it delivers editable draw.io and PowerPoint files plus PDF or PNG.](docs/pipeline.png)
+
+Edit the workflow in [draw.io](docs/pipeline.drawio) or [PowerPoint](docs/pipeline.pptx).
 
 The agent studies four paper figures and four component examples, then maps the dependencies and reserves space for labels and arrows. It checks the rendered figure against the source and uses `check_drawio.py --layout` to locate potential overlaps, crossings, and small text.
 
@@ -56,7 +59,13 @@ For the current development version, run this command from your agent’s skills
 git clone --depth 1 --single-branch --branch main https://github.com/GeYugong/relimn.git
 ```
 
-The scripts use Python 3. Install PyMuPDF to check exported PNG, SVG, and PDF files, and draw.io Desktop to export figures.
+Install draw.io Desktop for previews and publication exports. In the agent’s Python environment, install the PowerPoint exporter dependency and PyMuPDF for file checks.
+
+```sh
+python -m pip install "python-pptx>=1.0.2,<2" PyMuPDF
+```
+
+To convert an existing diagram, run `python scripts/export_pptx.py figure.drawio` from the skill directory. Each page becomes a slide in `figure.pptx`. Supply a different output path as the second argument if that file already exists. Check fonts, equations, and routed arrows after conversion. Embedded images remain pictures.
 
 Try asking your agent to “Read this paper and draw an editable method figure.” See [SKILL.md](SKILL.md) for the full workflow.
 

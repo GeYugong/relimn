@@ -338,7 +338,7 @@
         <mxCell id="check-note" value="check_drawio.py --layout&lt;br&gt;render and review" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=16;fontFamily=Comic Sans MS;fontColor=#162C3A;" vertex="1" parent="1">
           <mxGeometry x="1060" y="242" width="215" height="56" as="geometry" />
         </mxCell>
-        <mxCell id="out" value="editable&lt;br&gt;.drawio&lt;br&gt;+ PDF / PNG" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D69A00;strokeWidth=3;fontFamily=Arial;fontStyle=1;fontSize=20;fontColor=#162C3A;" vertex="1" parent="1">
+        <mxCell id="out" value="Editable&lt;br&gt;.drawio + .pptx&lt;br&gt;PDF / PNG" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D69A00;strokeWidth=3;fontFamily=Arial;fontStyle=1;fontSize=20;fontColor=#162C3A;" vertex="1" parent="1">
           <mxGeometry x="1320" y="160" width="170" height="100" as="geometry" />
         </mxCell>
         <mxCell id="flow0" style="endArrow=block;endFill=1;html=1;rounded=0;strokeWidth=2.5;strokeColor=#36383C;" edge="1" parent="1">
