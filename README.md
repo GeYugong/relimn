@@ -35,13 +35,15 @@ The agent studies four paper figures and four component examples, then maps the 
 
 ## Results
 
-![Comparison across nine systems. Pink marks the best score and pale yellow marks second place, including ties.](docs/results.png)
+[![Nine systems on three benchmarks. Open the benchmark and method references.](docs/results.png)](https://github.com/GeYugong/relimn/blob/benchmark-gallery/references.md)
 
 **Pink** marks the highest score in each column. **Pale yellow** marks the second-highest distinct score, including ties.
 
-GPT-6.3 Astra judged three tasks per benchmark for each system. AIBench reports mean accuracy across four visual question levels. PaperBananaBench awards 100, 50, or 0 for a win, tie, or loss against the paper authors’ figure. FigureBench uses a local eight-criterion rubric scored out of 10. The three relimn rows use the latest redraws. The six baseline rows retain their earlier results on the same tasks.
+GPT-6.3 Astra judged three tasks per benchmark. AIBench [\[1\]](https://github.com/GeYugong/relimn/blob/benchmark-gallery/references.md#1-aibench) measures accuracy across four levels of visual questions. PaperBananaBench [\[2\]](https://github.com/GeYugong/relimn/blob/benchmark-gallery/references.md#2-paperbananabench) compares each diagram with the authors’ figure (100 for a win, 50 for a tie, 0 for a loss). FigureBench [\[3\]](https://github.com/GeYugong/relimn/blob/benchmark-gallery/references.md#3-figurebench) uses a local eight-criterion rubric scored out of 10.
 
-[Scores as CSV](https://github.com/GeYugong/relimn/blob/benchmark-gallery/scores.csv) · [Evaluation details](https://github.com/GeYugong/relimn/tree/benchmark-gallery#evaluation) · [LaTeX table](docs/results.tex)
+We compared the latest relimn redraws with earlier runs of AutoIllustrate [\[4\]](https://github.com/GeYugong/relimn/blob/benchmark-gallery/references.md#4-autoillustrate), FigTree [\[5\]](https://github.com/GeYugong/relimn/blob/benchmark-gallery/references.md#5-figtree) and FigArchitect [\[6\]](https://github.com/GeYugong/relimn/blob/benchmark-gallery/references.md#6-figarchitect) on the same tasks. Each baseline ran with GPT-6.3 Astra and Claude Opus 5.5.
+
+[Benchmarks and methods](https://github.com/GeYugong/relimn/blob/benchmark-gallery/references.md) · [Scores as CSV](https://github.com/GeYugong/relimn/blob/benchmark-gallery/scores.csv) · [Evaluation details](https://github.com/GeYugong/relimn/tree/benchmark-gallery#evaluation) · [PDF with linked citations](https://github.com/GeYugong/relimn/raw/main/docs/results.pdf) · [LaTeX](docs/results.tex)
 
 ## Examples
 

@@ -2,6 +2,9 @@
 \usepackage[T1]{fontenc}
 \usepackage{newtxtext,newtxmath}
 \usepackage{booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{citeblue}{HTML}{245887}
+\newcommand{\source}[2]{\href{https://github.com/GeYugong/relimn/blob/benchmark-gallery/references.md\##1-#2}{\textcolor{citeblue}{\normalfont\small[#1]}}}
 \definecolor{rose}{HTML}{FFC7D9}
 \definecolor{lemon}{HTML}{FFF1A8}
 \definecolor{ink}{HTML}{192333}
@@ -14,20 +17,20 @@
 \setlength{\tabcolsep}{7pt}
 \begin{tabular}{@{}llccc@{}}
 \toprule
-\textbf{Harness (model)} & \textbf{Image model support} & \textbf{AIBench (\%)} $\uparrow$ & \textbf{PaperBananaBench} $\uparrow$ & \textbf{FigureBench} $\uparrow$ \\
+\textbf{Harness (model)} & \textbf{Image model support} & \textbf{AIBench~\source{1}{aibench} (\%)} $\uparrow$ & \textbf{PaperBananaBench~\source{2}{paperbananabench}} $\uparrow$ & \textbf{FigureBench~\source{3}{figurebench}} $\uparrow$ \\
 \midrule
 Codex + relimn (GPT-6.3 Astra) & None & 61.85 & 16.67 & 8.67 \\
 Claude Code + relimn (Opus 5.5) & None & \second{88.95} & \best{100.00} & \second{8.98} \\
 Antigravity + relimn (Gemini 4 Neon) & None & 84.86 & \second{50.00} & \best{9.00} \\
 \midrule
-AutoIllustrate (GPT-6.3 Astra) & GPT-Image-2.5-Sunburst & 68.48 & 16.67 & 7.04 \\
-AutoIllustrate (Opus 5.5) & GPT-Image-2.5-Sunburst & 84.93 & 33.33 & 8.38 \\
+AutoIllustrate~\source{4}{autoillustrate} (GPT-6.3 Astra) & GPT-Image-2.5-Sunburst & 68.48 & 16.67 & 7.04 \\
+AutoIllustrate~\source{4}{autoillustrate} (Opus 5.5) & GPT-Image-2.5-Sunburst & 84.93 & 33.33 & 8.38 \\
 \addlinespace[2pt]
-FigTree (GPT-6.3 Astra) & Gemini-2.5-Flash-Image & 58.04 & 0.00 & 7.33 \\
-FigTree (Opus 5.5) & Gemini-2.5-Flash-Image & 64.38 & 33.33 & 6.58 \\
+FigTree~\source{5}{figtree} (GPT-6.3 Astra) & Gemini-2.5-Flash-Image & 58.04 & 0.00 & 7.33 \\
+FigTree~\source{5}{figtree} (Opus 5.5) & Gemini-2.5-Flash-Image & 64.38 & 33.33 & 6.58 \\
 \addlinespace[2pt]
-FigArchitect (GPT-6.3 Astra) & GPT-Image-2.5-Sunburst & 77.12 & 33.33 & 7.29 \\
-FigArchitect (Opus 5.5) & GPT-Image-2.5-Sunburst & \best{92.06} & \second{50.00} & 8.17 \\
+FigArchitect~\source{6}{figarchitect} (GPT-6.3 Astra) & GPT-Image-2.5-Sunburst & 77.12 & 33.33 & 7.29 \\
+FigArchitect~\source{6}{figarchitect} (Opus 5.5) & GPT-Image-2.5-Sunburst & \best{92.06} & \second{50.00} & 8.17 \\
 \bottomrule
 \multicolumn{5}{@{}l@{}}{\small\hfill\best{Best}\quad\second{Second}}\\
 \end{tabular}
