@@ -1,6 +1,6 @@
 # Benchmark gallery
 
-[Back to relimn](https://github.com/GeYugong/relimn/tree/main) · [Full-resolution PNGs](figures) · [Scores](scores.csv) · [Image checksums](manifest.csv)
+[Back to relimn](https://github.com/GeYugong/relimn/tree/main) · [Full-resolution PNGs](figures) · [Scores](scores.csv) · [Benchmarks and methods](references.md) · [Image checksums](manifest.csv)
 
 Each link opens the exact PNG used for scoring. The nine columns cover three tasks each from AIBench, PaperBananaBench and FigureBench. All nine systems used the same inputs.
 
@@ -40,4 +40,4 @@ The relimn rows use the latest redraws. The other six rows retain the earlier [A
 
 The sample covers three tasks per benchmark with seed 42. The runs used different tools and inference budgets. Interrupted jobs were retried or resumed. The FigTree Astra A3 entry is the last complete render before a repair interruption. P3 used references to merge its SVG fragments. These scores measure the delivered images on this sample, not editability or first-attempt success.
 
-This branch contains evaluation images only. The skill and its curated examples live on the [main branch](https://github.com/GeYugong/relimn/tree/main).
+This branch contains the scored images, evaluation notes and [references](references.md). The skill and its curated examples live on the [main branch](https://github.com/GeYugong/relimn/tree/main).
