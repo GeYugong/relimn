@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon.png" width="168" alt="relimn quill and ink">
+  <img src="docs/relimn.png" width="148" alt="relimn quill and ink">
 </p>
 
 <h1 align="center">relimn</h1>
@@ -32,9 +32,9 @@ The agent studies four paper figures and four component examples, then maps the 
 
 ## Examples
 
-Nine selected redraws from Codex, Claude Code, and Antigravity. Click the montage to zoom in, or [browse all 81 evaluated figures by task and system](https://github.com/GeYugong/relimn/tree/benchmark-gallery).
+Five selected redraws from Codex, Claude Code, and Antigravity. Click the montage to zoom in, or [browse all 81 evaluated figures by task and system](https://github.com/GeYugong/relimn/tree/benchmark-gallery).
 
-[![Nine relimn outputs, including 3D segmentation, causal discovery, human oversight, and visual program synthesis](docs/example.png)](docs/example.png)
+[![Five relimn outputs, including 3D segmentation, causal discovery, human oversight, and visual program synthesis](docs/example.png)](docs/example.png)
 
 ## Results
 
