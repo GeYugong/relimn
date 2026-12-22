@@ -24,6 +24,20 @@ class LibraryMaintenance(unittest.TestCase):
         self.use_temp = patch.object(lib, "LIBRARY", self.library)
         self.addCleanup(lib.catalog.cache_clear)
 
+    def test_first_local_change_preserves_public_examples(self):
+        examples = self.folder / "examples.xml"
+        examples.write_bytes(self.library.read_bytes())
+        original = examples.read_bytes()
+        local = self.folder / "local" / "paper-components.xml"
+        with patch.object(lib, "EXAMPLES", examples), patch.object(lib, "LIBRARY", local):
+            lib.catalog.cache_clear()
+            self.assertEqual(lib.catalog(), {})
+            self.assertFalse(local.exists())
+            self.assertTrue(lib.add_component("Bank", BANK))
+            self.assertIn("Bank", lib.catalog())
+            self.assertTrue(local.is_file())
+            self.assertEqual(examples.read_bytes(), original)
+
     def test_bank_matches_editable_source(self):
         entry = lib.catalog()["Bank"]
         self.assertEqual(entry, {"title": "Bank", **lib.extract_group(BANK)})

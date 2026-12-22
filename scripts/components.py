@@ -18,12 +18,14 @@ if __package__:
 else:
     from check_drawio import inspect_graph, pages
 
-LIBRARY = Path(__file__).resolve().parents[1] / "assets" / "paper-components.xml"
+EXAMPLES = Path(__file__).resolve().parents[1] / "assets" / "paper-components.xml"
+LIBRARY = EXAMPLES.parent / "local" / EXAMPLES.name
 
 
 @lru_cache(maxsize=1)
 def catalog():
-    entries = json.loads(ET.parse(LIBRARY).getroot().text)
+    source = LIBRARY if LIBRARY.exists() else EXAMPLES
+    entries = json.loads(ET.parse(source).getroot().text)
     result = {item["title"]: item for item in entries}
     if len(result) != len(entries):
         raise ValueError("Duplicate component names; check the component library")
@@ -136,7 +138,7 @@ def add_component(title, source, group_id=None, page_no=1, replace=False):
     title = title.strip()
     if not title:
         raise ValueError("Provide a component name")
-    before = LIBRARY.read_bytes()
+    before = LIBRARY.read_bytes() if LIBRARY.exists() else None
     catalog.cache_clear()
     items = catalog().copy()
     name = next((n for n in items if n.casefold() == title.casefold()), None)
@@ -155,12 +157,13 @@ def add_component(title, source, group_id=None, page_no=1, replace=False):
     rows = (escape(json.dumps(item, ensure_ascii=False, separators=(",", ":")))
             for item in items.values())
     data = "<mxlibrary>[\n" + ",\n".join(rows) + "\n]</mxlibrary>\n"
+    LIBRARY.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=LIBRARY.parent) as tmp:
         staged = Path(tmp) / LIBRARY.name
         staged.write_bytes(data.encode("utf-8"))
         if json.loads(ET.parse(staged).getroot().text) != list(items.values()):
             raise ValueError("Library write verification failed; the original library is unchanged")
-        if LIBRARY.read_bytes() != before:
+        if (LIBRARY.read_bytes() if LIBRARY.exists() else None) != before:
             raise ValueError("The library was modified by another operation; recheck before adding")
         staged.replace(LIBRARY)
     catalog.cache_clear()
@@ -268,7 +271,7 @@ def main():
             return
         if args.action == "add":
             if add_component(args.title, args.source, args.group, args.page, args.replace):
-                print(f"Saved {args.title}. Regenerate the overview with sheet and update the transparent preview image.")
+                print(f"Saved {args.title}. Use sheet to update assets/local/paper-components.png.")
             else:
                 print(f"{args.title} is already in the library; the library is unchanged.")
             return

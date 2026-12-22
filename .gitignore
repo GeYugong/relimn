@@ -1,2 +1,11 @@
 __pycache__/
 *.pyc
+
+# Only the curated examples and skill icons belong in the public assets.
+/assets/*
+!/assets/bank.drawio
+!/assets/reading-agent.drawio
+!/assets/icon.png
+!/assets/icon-small.png
+!/assets/paper-components.xml
+!/assets/paper-components.png
